@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoViz - 算法可视化</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="back-link">← 返回目录</a>
+    <h1 id="algo-title">算法可视化</h1>
+  </header>
+
+  <div class="main-container">
+    <div class="left-panel">
+      <div class="controls-container">
+        <div class="section-header"><span>⚙️ 参数设置</span></div>
+        <div class="algo-controls" id="algo-controls"></div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="visualization-section">
+        <div class="section-header"><span>🎨 可视化动画</span></div>
+        <div id="viz-container">
+          <svg id="viz-canvas"></svg>
+        </div>
+
+        <div class="control-bar">
+          <button class="btn btn-secondary" id="btn-first" title="回到开始">⏮</button>
+          <button class="btn btn-secondary" id="btn-prev" title="上一步">⏪</button>
+          <button class="btn btn-primary" id="btn-play" title="播放/暂停">▶</button>
+          <button class="btn btn-secondary" id="btn-next" title="下一步">⏩</button>
+          <button class="btn btn-secondary" id="btn-last" title="跳到结束">⏭</button>
+
+          <div class="progress-bar">
+            <span class="step-info" id="step-info">0 / 0</span>
+            <input type="range" id="step-slider" min="0" max="0" value="0">
+          </div>
+
+          <select class="speed-select" id="speed-select">
+            <option value="2000">慢速</option>
+            <option value="1000" selected>常速</option>
+            <option value="500">快速</option>
+            <option value="200">极速</option>
+          </select>
+
+          <button class="btn btn-danger" id="btn-reset" title="重置">🔄</button>
+        </div>
+
+        <div class="description-bar" id="description-bar">
+          <span>设置参数后点击运行</span>
+        </div>
+      </div>
+
+      <div class="variables-panel">
+        <div class="section-header"><span>📊 变量监控</span></div>
+        <table class="var-table" id="var-table">
+          <thead><tr><th>变量名</th><th>当前值</th></tr></thead>
+          <tbody id="var-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="ai-chat-panel" id="ai-chat-panel">
+        <div class="section-header ai-chat-header">
+          <span>🤖 AI 助手</span>
+          <button class="btn-icon" id="btn-toggle-chat" title="展开/收起">▼</button>
+        </div>
+        <div class="ai-chat-body" id="ai-chat-body">
+          <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-msg"><div class="ai-msg-bubble">你好！我是算法教学助手，可以问我关于当前算法的任何问题。</div></div>
+          </div>
+          <div class="ai-chat-input-area">
+            <input type="text" id="ai-chat-input" placeholder="输入问题，如：第3步做了什么？" autocomplete="off">
+            <button class="btn btn-primary btn-send" id="btn-send-chat">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="/static/js/visualizer.js"></script>
+  <script src="/static/js/player.js"></script>
+  <script src="/static/js/controls.js"></script>
+
+  <!-- 基础 -->
+  <script src="/static/js/algorithms/basics/stack-array.js"></script>
+  <script src="/static/js/algorithms/basics/stack-linked.js"></script>
+  <script src="/static/js/algorithms/basics/queue-array.js"></script>
+  <script src="/static/js/algorithms/basics/queue-linked.js"></script>
+
+  <!-- 排序 -->
+  <script src="/static/js/algorithms/sorting/bubble-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/selection-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/insertion-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/shell-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/merge-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/quick-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/bucket-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/counting-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/radix-sort.js"></script>
+  <script src="/static/js/algorithms/sorting/heap-sort.js"></script>
+
+  <!-- 图算法 -->
+  <script src="/static/js/algorithms/graph/union-find.js"></script>
+  <script src="/static/js/algorithms/graph/bfs.js"></script>
+  <script src="/static/js/algorithms/graph/dfs.js"></script>
+  <script src="/static/js/algorithms/graph/dijkstra.js"></script>
+  <script src="/static/js/algorithms/graph/prim.js"></script>
+  <script src="/static/js/algorithms/graph/floyd.js"></script>
+  <script src="/static/js/algorithms/graph/kruskal.js"></script>
+
+  <!-- 索引 -->
+  <script src="/static/js/algorithms/index/linear-search.js"></script>
+  <script src="/static/js/algorithms/index/binary-search.js"></script>
+  <script src="/static/js/algorithms/index/bst.js"></script>
+  <script src="/static/js/algorithms/index/avl-tree.js"></script>
+  <script src="/static/js/algorithms/index/red-black-tree.js"></script>
+  <script src="/static/js/algorithms/index/b-tree.js"></script>
+  <script src="/static/js/algorithms/index/bplus-tree.js"></script>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

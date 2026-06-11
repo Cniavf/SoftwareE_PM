@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoViz - 算法可视化教学系统</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0f0f1a;
+      --bg-card: #1a1a2e;
+      --bg-hover: #252540;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --text: #e0e0f0;
+      --text-secondary: #8888aa;
+      --border: #2a2a44;
+    }
+    body {
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px 30px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 36px;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    .category {
+      margin-bottom: 40px;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .category-icon {
+      font-size: 32px;
+    }
+    .category-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--accent-light);
+    }
+    .subcategory {
+      margin-bottom: 20px;
+      margin-left: 20px;
+    }
+    .subcategory-title {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .algo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .algo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .algo-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+    }
+    .algo-icon {
+      font-size: 28px;
+      width: 40px;
+      text-align: center;
+    }
+    .algo-info h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .algo-info p {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧬 AlgoViz</h1>
+    <p>算法可视化教学系统 — 交互式学习数据结构与算法</p>
+  </header>
+
+  <div class="container" id="app"></div>
+
+  <div class="footer">
+    <p>点击任意算法卡片，进入交互式可视化页面</p>
+  </div>
+
+  <script>
+    const CATALOG = [
+      {
+        id: 'basics',
+        name: '基础数据结构',
+        icon: '🧱',
+        subcategories: [
+          {
+            name: '栈 (Stack)',
+            algorithms: [
+              { id: 'stack-array', name: '栈 — 数组实现', icon: '📚', desc: '基于数组的栈，支持入栈/出栈' },
+              { id: 'stack-linked', name: '栈 — 链表实现', icon: '📝', desc: '基于链表的栈，动态扩容' }
+            ]
+          },
+          {
+            name: '队列 (Queue)',
+            algorithms: [
+              { id: 'queue-array', name: '队列 — 数组实现', icon: '🚶', desc: '基于数组的循环队列' },
+              { id: 'queue-linked', name: '队列 — 链表实现', icon: '🏃', desc: '基于链表的队列' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sorting',
+        name: '排序算法',
+        icon: '📊',
+        subcategories: [
+          {
+            name: '比较排序',
+            algorithms: [
+              { id: 'bubble-sort', name: '冒泡排序', icon: '🫧', desc: 'O(n²) 相邻比较交换' },
+              { id: 'selection-sort', name: '选择排序', icon: '👆', desc: 'O(n²) 选择最小值前置' },
+              { id: 'insertion-sort', name: '插入排序', icon: '📥', desc: 'O(n²) 逐个插入有序部分' },
+              { id: 'shell-sort', name: '希尔排序', icon: '🐚', desc: 'O(n^1.3) 分组插入排序' },
+              { id: 'merge-sort', name: '归并排序', icon: '🔀', desc: 'O(n log n) 分治合并' },
+              { id: 'quick-sort', name: '快速排序', icon: '⚡', desc: 'O(n log n) 分治基准' }
+            ]
+          },
+          {
+            name: '非比较排序',
+            algorithms: [
+              { id: 'bucket-sort', name: '桶排序', icon: '🪣', desc: 'O(n+k) 分桶收集' },
+              { id: 'counting-sort', name: '计数排序', icon: '🔢', desc: 'O(n+k) 计数统计' },
+              { id: 'radix-sort', name: '基数排序', icon: '🔟', desc: 'O(d·n) 按位排序' }
+            ]
+          },
+          {
+            name: '堆排序',
+            algorithms: [
+              { id: 'heap-sort', name: '堆排序', icon: '🏔️', desc: 'O(n log n) 利用堆结构' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'graph',
+        name: '图算法',
+        icon: '🕸️',
+        subcategories: [
+          {
+            name: '基础',
+            algorithms: [
+              { id: 'union-find', name: '并查集', icon: '🤝', desc: 'O(α(n)) 合并与查询集合' },
+              { id: 'bfs', name: '广度优先搜索', icon: '🌊', desc: 'O(V+E) 逐层遍历' },
+              { id: 'dfs', name: '深度优先搜索', icon: '🔍', desc: 'O(V+E) 深度探索回溯' }
+            ]
+          },
+          {
+            name: '最短路径',
+            algorithms: [
+              { id: 'dijkstra', name: 'Dijkstra算法', icon: '🗺️', desc: 'O(V²) 单源最短路径' },
+              { id: 'floyd', name: 'Floyd算法', icon: '🌐', desc: 'O(V³) 多源最短路径' }
+            ]
+          },
+          {
+            name: '最小生成树',
+            algorithms: [
+              { id: 'prim', name: 'Prim算法', icon: '🌲', desc: 'O(V²) 贪心扩展' },
+              { id: 'kruskal', name: 'Kruskal算法', icon: '🌿', desc: 'O(E log E) 边排序合并' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'index',
+        name: '索引与查找',
+        icon: '🔍',
+        subcategories: [
+          {
+            name: '查找',
+            algorithms: [
+              { id: 'linear-search', name: '线性查找', icon: '🔎', desc: 'O(n) 顺序遍历' },
+              { id: 'binary-search', name: '二分查找', icon: '🎯', desc: 'O(log n) 有序表折半' }
+            ]
+          },
+          {
+            name: '二叉搜索树',
+            algorithms: [
+              { id: 'bst', name: '二叉搜索树', icon: '🌳', desc: 'O(log n) 左小右大' },
+              { id: 'avl-tree', name: 'AVL树', icon: '⚖️', desc: 'O(log n) 自平衡BST' },
+              { id: 'red-black-tree', name: '红黑树', icon: '🔴', desc: 'O(log n) 近似平衡' }
+            ]
+          },
+          {
+            name: '多路搜索树',
+            algorithms: [
+              { id: 'b-tree', name: 'B树', icon: '🅱️', desc: 'O(log n) 多叉平衡树' },
+              { id: 'bplus-tree', name: 'B+树', icon: '➕', desc: 'O(log n) 叶子链表' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function render() {
+      const app = document.getElementById('app');
+      let html = '';
+
+      CATEGORIES.forEach(cat => {
+        html += `<div class="category">`;
+        html += `<div class="category-header">
+          <span class="category-icon">${cat.icon}</span>
+          <span class="category-title">${cat.name}</span>
+        </div>`;
+
+        cat.subcategories.forEach(sub => {
+          html += `<div class="subcategory">`;
+          html += `<div class="subcategory-title">${sub.name}</div>`;
+          html += `<div class="algo-grid">`;
+          sub.algorithms.forEach(algo => {
+            html += `<a class="algo-card" href="/static/algorithm.html?id=${algo.id}">
+              <span class="algo-icon">${algo.icon}</span>
+              <div class="algo-info">
+                <h3>${algo.name}</h3>
+                <p>${algo.desc}</p>
+              </div>
+            </a>`;
+          });
+          html += `</div></div>`;
+        });
+
+        html += `</div>`;
+      });
+
+      app.innerHTML = html;
+    }
+
+    // Fix: use CATALOG instead of CATEGORIES
+    const CATEGORIES = CATALOG;
+
+    render();
+  </script>
+</body>
+</html>
